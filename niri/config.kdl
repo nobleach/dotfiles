@@ -366,7 +366,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+Space hotkey-overlay-title="Run an Application: anyrun" { spawn "anyrun"; }
-    Mod+e hotkey-overlay-title="Run an Application: Nautilus" { spawn "nautilus"; }
+    Mod+e hotkey-overlay-title="Run an Application: Xverb" { spawn "/home/jim/.local/bin/xverb"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "noctalia" "msg" "session" "lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
