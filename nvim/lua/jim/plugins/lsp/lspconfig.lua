@@ -4,7 +4,6 @@ return {
 	dependencies = {
 		"pmizio/typescript-tools.nvim",
 		"nvim-lua/plenary.nvim",
-		-- pinned: f590e8c (2026-10-05) leaks an fd every 30s via its log-truncate timer
 		{ "antosha417/nvim-lsp-file-operations", config = true },
 	},
 	config = function()
@@ -158,8 +157,7 @@ return {
 				-- and crash on initialize (RPC "initialize" / "unexpected dot").
 				-- Pin a project with Akku.manifest or .scheme-dialect (also used
 				-- by jim.scheme_dialect); otherwise use the file's directory.
-				local root = vim.fs.root(bufnr, { "Akku.manifest", ".scheme-dialect" })
-					or vim.fs.dirname(fname)
+				local root = vim.fs.root(bufnr, { "Akku.manifest", ".scheme-dialect" }) or vim.fs.dirname(fname)
 				on_dir(root)
 			end,
 		})
