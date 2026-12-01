@@ -67,6 +67,8 @@ return {
 			},
 			-- auto-install configured servers (with lspconfig)
 			automatic_installation = true, -- not the same as ensure_installed
+			-- rustaceanvim starts rust-analyzer itself; enabling it here too would attach two clients
+			automatic_enable = { exclude = { "rust_analyzer" } },
 		})
 
 		mason_tool_installer.setup({

@@ -11,6 +11,7 @@ return {
 		"moonbit-community/moonbit.nvim",
 		"rcasia/neotest-java",
 		{ "fredrikaverpil/neotest-golang", version = "*" },
+		"mrcjkb/rustaceanvim",
 	},
 	config = function()
 		local neotest = require("neotest")
@@ -38,6 +39,7 @@ return {
 				require("neotest-elixir"),
 				require("neotest-moonbit"),
 				require("neotest-java"),
+				require("rustaceanvim.neotest"),
 			},
 		})
 
