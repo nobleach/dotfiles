@@ -37,6 +37,10 @@
         "path": "./kotlin.json"
       },
       {
+        "language": "rust",
+        "path": "./rust.json"
+      },
+      {
         "language": "typescript",
         "path": "./typescript.json"
       },
