@@ -602,9 +602,17 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Mod+Shift+F23 { screenshot; }
-    Ctrl+Mod+Shift+F23 { screenshot-screen; }
-    Alt+Mod+Shift+F23 { screenshot-window; }
+    // Print Screen: region UI, Ctrl = focused screen, Alt = focused window.
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    // Copilot. xkeyboard-config 2.49 maps the F23 key's base level to
+    // XF86TouchpadOff, and niri matches that base keysym. Super+Shift+F23
+    // no longer matches the chord the key sends.
+    Mod+Shift+XF86TouchpadOff { screenshot; }
+    Ctrl+Mod+Shift+XF86TouchpadOff { screenshot-screen; }
+    Alt+Mod+Shift+XF86TouchpadOff { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
