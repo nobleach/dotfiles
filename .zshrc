@@ -121,7 +121,7 @@ export LD_LIBRARY_PATH=/usr/local/lib:"$HOME/Code/chezlibs"
 alias air='$(go env GOPATH)/bin/air'
 
 # replace ls with eza
-alias ls="eza --icons=always"
+# alias ls="eza --icons=always"
 
 # mise tool version manager
 eval "$(mise activate zsh)"

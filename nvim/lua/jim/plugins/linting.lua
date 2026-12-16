@@ -5,13 +5,11 @@ return {
 	config = function()
 		local lint = require("lint")
 
+		-- JS/TS linting is handled by the biome and oxlint LSPs (see lsp/mason.lua),
+		-- which only attach when the project has their config file
+		-- (biome.json(c) / .oxlintrc.json(c)). Running them here too would
+		-- duplicate every diagnostic.
 		lint.linters_by_ft = {
-			javascript = { "biomejs" },
-			-- typescript = { "biomejs", "eslint" },
-			typescript = { "biomejs" },
-			javascriptreact = { "biomejs" },
-			-- typescriptreact = { "biomejs", "eslint" },
-			typescriptreact = { "biomejs" },
 			svelte = { "eslint" },
 			python = { "pylint" },
 		}

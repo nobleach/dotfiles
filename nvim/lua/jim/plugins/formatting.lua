@@ -5,8 +5,19 @@ return {
 	config = function()
 		local conform = require("conform")
 
-		local function biome_lsp_or_prettier(bufnr)
-			local has_biome_lsp = vim.lsp.get_active_clients({
+		local function oxfmt_biome_or_prettier(bufnr)
+			-- oxfmt resolves its config by walking upward from the file, so do the same
+			-- https://oxc.rs/docs/guide/usage/formatter/config.html
+			local has_oxfmt = vim.fs.root(bufnr, {
+				".oxfmtrc.json",
+				".oxfmtrc.jsonc",
+				"oxfmt.config.ts",
+				"oxfmt.config.mts",
+			})
+			if has_oxfmt then
+				return { "oxfmt" }
+			end
+			local has_biome_lsp = vim.lsp.get_clients({
 				bufnr = bufnr,
 				name = "biome",
 			})[1]
@@ -34,10 +45,10 @@ return {
 
 		conform.setup({
 			formatters_by_ft = {
-				javascript = biome_lsp_or_prettier,
-				typescript = biome_lsp_or_prettier,
-				javascriptreact = biome_lsp_or_prettier,
-				typescriptreact = biome_lsp_or_prettier,
+				javascript = oxfmt_biome_or_prettier,
+				typescript = oxfmt_biome_or_prettier,
+				javascriptreact = oxfmt_biome_or_prettier,
+				typescriptreact = oxfmt_biome_or_prettier,
 				json = { "biome" },
 				jsonc = { "biome" },
 				svelte = { "prettier" },

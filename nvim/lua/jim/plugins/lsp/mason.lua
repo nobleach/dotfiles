@@ -54,6 +54,8 @@ return {
 				-- "omnisharp",
 				-- "prismals",
 				-- "pyright",
+				"oxfmt",
+				"oxlint",
 				"rust_analyzer",
 				--	"solargraph",
 				"sqlls",

@@ -81,6 +81,18 @@ return {
 			end,
 		})
 
+		-- oxlint: only attach when the project has an oxlint config. The stock
+		-- root_dir calls on_dir(nil) when nothing is found, which starts the
+		-- server on every JS/TS buffer.
+		vim.lsp.config("oxlint", {
+			root_dir = function(bufnr, on_dir)
+				local root = vim.fs.root(bufnr, { ".oxlintrc.json", ".oxlintrc.jsonc", "oxlint.config.ts" })
+				if root then
+					on_dir(root)
+				end
+			end,
+		})
+
 		-- Gleam's gotta be its own little special snowflake
 		vim.lsp.enable("gleam")
 
