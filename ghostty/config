@@ -1,8 +1,8 @@
 auto-update = check
 
 # font-family = "BitstromWera Nerd Font Mono"
-font-family = "OpenMono Nerd"
-# font-family = "Source Code Pro"
+# font-family = "OpenMono Nerd"
+font-family = "Source Code Pro"
 font-size = 14
 adjust-cell-height = +10%
 
