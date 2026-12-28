@@ -7,6 +7,15 @@ local opts = { noremap = true, silent = true }
 -- Clear highlights
 keymap.set("n", "<leader>,", "<cmd>noh<cr>", opts)
 
+-- Clear multicursors, highlights, and redraw. Copy of nvim's default <C-l> mapping
+-- (:h CTRL-L-default), since <C-l> is used for tab navigation below
+keymap.set(
+	"n",
+	"zl",
+	'<Cmd>nohlsearch<Bar>diffupdate<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)<Bar>normal! <C-L><CR>',
+	opts
+)
+
 -- Use use double leader to select linewise
 keymap.set("n", "<leader><leader>", "V", opts)
 keymap.set("v", "<leader><leader>", [[<esc>]], opts)
