@@ -96,6 +96,23 @@ return {
 		-- Gleam's gotta be its own little special snowflake
 		vim.lsp.enable("gleam")
 
+		-- blood lsp (ships with the blood toolchain, not in mason)
+		vim.lsp.config("blood", {
+			cmd = { "blood", "lsp" },
+			filetypes = { "blood" },
+			root_dir = function(bufnr, on_dir)
+				local name = vim.api.nvim_buf_get_name(bufnr)
+				-- Workspace first, so members attach at the workspace root.
+				local root = vim.fs.root(name, "workspace.blood")
+					or vim.fs.root(name, "package.blood")
+					or vim.fs.root(name, ".git")
+				if root then
+					on_dir(root)
+				end
+			end,
+		})
+		vim.lsp.enable("blood")
+
 		-- racket-langserver (installed via raco, not mason)
 		-- Default filetypes include "scheme"; keep it on Racket only so *.scm
 		-- isn't forced to use #lang headers (Chez/Conjure doesn't need them).
