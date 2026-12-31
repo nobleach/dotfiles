@@ -1,3 +1,15 @@
+local layouts = { "default", "ivy", "vertical", "dropdown", "telescope" }
+local layout_idx = 1
+
+local function preferred_layout()
+	return layouts[layout_idx]
+end
+
+local function cycle_layouts(picker)
+	layout_idx = (layout_idx % #layouts) + 1
+	picker:set_layout(layouts[layout_idx])
+end
+
 return {
 	"folke/snacks.nvim",
 	priority = 1000,
@@ -19,6 +31,14 @@ return {
 		picker = {
 			enabled = true,
 			ui_select = true,
+			actions = {
+				cycle_layouts = cycle_layouts,
+			},
+			layout = {
+				preset = function()
+					return preferred_layout()
+				end,
+			},
 			sources = {
 				explorer = {
 					win = {
@@ -35,6 +55,7 @@ return {
 					keys = {
 						["<C-t>"] = { "tab", mode = { "n", "i" } },
 						["<C-q>"] = { "qflist", mode = { "n", "i" } },
+						["<C-e>"] = { "cycle_layouts", mode = { "i", "n" } },
 					},
 				},
 			},
